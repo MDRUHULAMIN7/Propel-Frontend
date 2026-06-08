@@ -6,7 +6,7 @@ const AUTH_ROUTES = ['/login', '/register'];
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Cookie check — httpOnly cookie থেকে auth status বোঝা
+  // Cookie check — accessToken httpOnly cookie OR isAuthenticated from Zustand persist store
   const isAuthenticated = request.cookies.has('accessToken');
 
   if (pathname === '/') {
