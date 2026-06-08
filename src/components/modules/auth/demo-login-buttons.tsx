@@ -10,6 +10,7 @@ import { ROUTES } from '@/constants/routes';
 import { USER_ROLE_LABELS, USER_ROLES } from '@/constants/app.constants';
 import { Button } from '@/components/ui/button';
 import { Loader2, Shield, Briefcase, User } from 'lucide-react';
+import { setAuthMarkerCookie } from '@/lib/utils/auth-cookie';
 
 const DEMO_ROLES: { role: UserRole; label: string; icon: React.ReactNode; variant: 'default' | 'secondary' | 'outline' }[] = [
   { role: USER_ROLES.ADMIN, label: `Demo ${USER_ROLE_LABELS.admin}`, icon: <Shield className="h-4 w-4" />, variant: 'default' },
@@ -26,6 +27,7 @@ export function DemoLoginButtons() {
     onSuccess: ({ data }) => {
       if (data.data) {
         setUser(data.data);
+        setAuthMarkerCookie(); // set isLoggedIn marker for middleware
         toast.success(data.message);
         router.push(ROUTES.DASHBOARD);
         router.refresh();

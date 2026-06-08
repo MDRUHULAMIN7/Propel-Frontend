@@ -11,6 +11,7 @@ import { authApi } from '@/lib/api/auth.api';
 import { useAuthStore } from '@/lib/store/auth.store';
 import { getApiErrorMessage } from '@/lib/api/client';
 import { ROUTES } from '@/constants/routes';
+import { setAuthMarkerCookie } from '@/lib/utils/auth-cookie';
 
 import {
   Form, FormControl, FormField, FormItem,
@@ -33,9 +34,10 @@ export function LoginForm() {
     onSuccess: ({ data }) => {
       if (data.data) {
         setUser(data.data);
+        setAuthMarkerCookie(); // set isLoggedIn marker for middleware
         toast.success(data.message);
         router.push(ROUTES.DASHBOARD);
-        router.refresh(); // middleware re-evaluate করবে
+        router.refresh();
       }
     },
     onError: (error) => {

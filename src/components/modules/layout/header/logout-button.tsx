@@ -9,6 +9,7 @@ import { authApi } from '@/lib/api/auth.api';
 import { useAuthStore } from '@/lib/store/auth.store';
 import { ROUTES } from '@/constants/routes';
 import { Button } from '@/components/ui/button';
+import { clearAuthMarkerCookie } from '@/lib/utils/auth-cookie';
 
 export function LogoutButton() {
   const router = useRouter();
@@ -18,6 +19,7 @@ export function LogoutButton() {
   const { mutate: logout, isPending } = useMutation({
     mutationFn: authApi.logout,
     onSuccess: () => {
+      clearAuthMarkerCookie();
       clearAuth();
       queryClient.clear();
       router.replace(ROUTES.LOGIN);

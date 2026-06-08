@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
+import { clearAuthMarkerCookie } from '@/lib/utils/auth-cookie';
 
 export function UserMenu() {
   const router = useRouter();
@@ -29,6 +30,7 @@ export function UserMenu() {
   const { mutate: logout } = useMutation({
     mutationFn: authApi.logout,
     onSuccess: () => {
+      clearAuthMarkerCookie(); // clear isLoggedIn marker for middleware
       clearAuth();
       queryClient.clear();
       router.replace(ROUTES.LOGIN);

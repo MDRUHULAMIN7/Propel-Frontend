@@ -6,8 +6,11 @@ const AUTH_ROUTES = ['/login', '/register'];
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Cookie check — accessToken httpOnly cookie OR isAuthenticated from Zustand persist store
-  const isAuthenticated = request.cookies.has('accessToken');
+  // We check 'isLoggedIn' — a non-httpOnly marker cookie set by the client
+  // after a successful login. The actual auth tokens (httpOnly accessToken /
+  // refreshToken) live on the backend domain and are invisible to this Edge
+  // middleware, so we use this lightweight cookie purely for routing decisions.
+  const isAuthenticated = request.cookies.has('isLoggedIn');
 
   if (pathname === '/') {
     return NextResponse.redirect(new URL(isAuthenticated ? '/dashboard' : '/login', request.url));

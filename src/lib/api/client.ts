@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosHeaders, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { toast } from 'sonner';
+import { clearAuthMarkerCookie } from '@/lib/utils/auth-cookie';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
@@ -64,6 +65,7 @@ apiClient.interceptors.response.use(
         processQueue(refreshError as AxiosError);
         // Refresh fail → login-এ redirect
         if (typeof window !== 'undefined') {
+          clearAuthMarkerCookie();
           window.location.href = '/login';
         }
         return Promise.reject(refreshError);
