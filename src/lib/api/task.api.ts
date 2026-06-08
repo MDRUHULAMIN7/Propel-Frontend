@@ -25,4 +25,12 @@ export const taskApi = {
 
   delete: (id: string) =>
     apiClient.delete<ApiResponse>(`/tasks/${id}`),
+
+  uploadAttachment: (taskId: string, files: File[]) => {
+    const formData = new FormData();
+    files.forEach((file) => formData.append('files', file));
+    return apiClient.post<ApiResponse<Task>>(`/tasks/${taskId}/attachments`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  },
 };

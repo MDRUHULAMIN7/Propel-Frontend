@@ -35,20 +35,26 @@ The frontend follows a Feature-Based and Component-Driven architecture built on 
 | Task updates were lost in chat threads. | Task board with drag-and-drop / status updates. | Workload becomes easier to track visually. |
 | Important updates needed to appear without manual refresh. | Socket.IO-powered realtime notifications with bell dropdown and unread tracking. | Users receive timely updates in a manageable and visible way. |
 | Users expected a modern interface across different devices and themes. | Responsive layouts, Light/Dark theme persistence, and shared UI patterns. | The product feels polished and usable on both desktop and mobile. |
+| Task discussions were scattered across external tools. | In-app task comments with create, edit, and delete support. | Team members can discuss tasks directly where the work happens. |
+| Sharing task-related files required separate upload tools. | Task file attachments with multi-file upload (up to 5 files) via Cloudinary. | Files stay attached to the relevant task for easy access. |
+| Admin had no centralized way to manage users. | User management page with role updates and user deletion (Admin only). | Admins can control team composition and permissions from one screen. |
 
 ## Features by User Type
 **Admin**
 - Use a control dashboard with KPIs, charts, and overall platform monitoring.
-- Manage users, workspaces, and system configurations.
+- Manage all users — view, update roles (Admin / PM / Team Member), and delete users.
+- Full access to all projects, tasks, comments, and attachments.
 
 **Project Manager (PM)**
 - Create and edit projects.
 - Invite members to projects and assign specific tasks.
 - Track overall completion and workload balance among team members.
+- Upload file attachments to tasks and post comments.
 
 **Team Member**
 - Access a dashboard with current assigned tasks and pending work.
 - Update task statuses (To Do -> In Progress -> Done).
+- Post comments on tasks and upload file attachments.
 - Receive realtime notifications for new assignments.
 
 ## Tech Stack

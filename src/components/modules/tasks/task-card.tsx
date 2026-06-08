@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { Trash2 } from 'lucide-react';
+import { Trash2, MessageSquare, Paperclip } from 'lucide-react';
 
 import { Task } from '@/types/task.types';
 import { useAuthStore } from '@/lib/store/auth.store';
@@ -16,11 +16,15 @@ import { TaskStatusBadge } from '@/components/shared/status-badge/task-status-ba
 import { formatDate } from '@/lib/utils/format';
 import { ConfirmDialog } from '@/components/shared/confirm-dialog/confirm-dialog';
 import { TaskStatusEditor } from './task-status-editor';
+import { TaskComments } from './task-comments';
+import { TaskAttachments } from './task-attachments';
 
 export function TaskCard({ task }: { task: Task }) {
   const user = useAuthStore((s) => s.user);
   const queryClient = useQueryClient();
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [showComments, setShowComments] = useState(false);
+  const [showAttachments, setShowAttachments] = useState(false);
   const canManage = user?.role === 'admin' || user?.role === 'project_manager';
   const canEditStatus =
     user?.role === 'project_manager' || (user?.role === 'team_member' && task.assignedTo?._id === user._id);
@@ -67,6 +71,38 @@ export function TaskCard({ task }: { task: Task }) {
         {canEditStatus && (
           <TaskStatusEditor taskId={task._id} currentStatus={task.status} />
         )}
+
+        {/* Toggle buttons for comments & attachments */}
+        <div className="flex items-center gap-2 border-t pt-2">
+          <Button
+            variant={showComments ? 'secondary' : 'ghost'}
+            size="sm"
+            className="h-7 text-xs"
+            onClick={() => setShowComments(!showComments)}
+          >
+            <MessageSquare className="mr-1 h-3 w-3" />
+            Comments
+          </Button>
+          <Button
+            variant={showAttachments ? 'secondary' : 'ghost'}
+            size="sm"
+            className="h-7 text-xs"
+            onClick={() => setShowAttachments(!showAttachments)}
+          >
+            <Paperclip className="mr-1 h-3 w-3" />
+            Files {task.attachments?.length > 0 && `(${task.attachments.length})`}
+          </Button>
+        </div>
+
+        {showAttachments && (
+          <TaskAttachments
+            taskId={task._id}
+            attachments={task.attachments ?? []}
+            canUpload={canManage || canEditStatus}
+          />
+        )}
+
+        {showComments && <TaskComments taskId={task._id} />}
       </CardContent>
 
       {canManage && (
@@ -89,3 +125,4 @@ export function TaskCard({ task }: { task: Task }) {
     </Card>
   );
 }
+

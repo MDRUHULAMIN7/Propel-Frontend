@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { PageHeader } from '@/components/shared/page-header/page-header';
-import { EmptyState } from '@/components/shared/empty/empty-state';
-import { Users } from 'lucide-react';
+import { UserList } from '@/components/modules/users/user-list';
 
 export const metadata: Metadata = { title: 'Team' };
 
@@ -9,14 +8,10 @@ export default function UsersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Team"
-        description="A full team administration screen can be added here later."
+        title="Team Management"
+        description="View all users, update roles, and manage team members."
       />
-      <EmptyState
-        icon={Users}
-        title="Team management coming soon"
-        description="This route exists so the navigation stays complete."
-      />
+      <UserList />
     </div>
   );
 }
