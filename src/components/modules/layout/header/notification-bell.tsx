@@ -35,7 +35,7 @@ const playNotificationSound = () => {
 
     const now = audioCtx.currentTime;
     playTone(659.25, now);       // E5
-    playTone(880.00, now + 0.1); // A5
+    playTone(880.00, now + 0.1); // 
   } catch (error) {
     console.error('Error playing sound:', error);
   }
